@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Por qué voto por Iván Cepeda · Su historia · Insumo 2 de 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul-deep:#082567;--azul:#0F52BA;--azul-mid:#4682B4;--azul-pale:#B0C4DE;
+  --blanco:#F9F8FF;--oro:#d4a843;--oro-claro:#f0d68a;--oro-deep:#a67c1a;
+  --verde:#1D9E75;--rojo:#c8401d;--purp:#534AB7;
+  --bg:#060d1f;--card-bg:rgba(10,22,40,0.88);--muted:rgba(176,196,222,0.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--blanco);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 10% 15%,rgba(15,82,186,0.18) 0%,transparent 65%),
+    radial-gradient(ellipse 50% 60% at 90% 80%,rgba(212,168,67,0.09) 0%,transparent 65%),
+    radial-gradient(ellipse 40% 40% at 50% 50%,rgba(83,74,183,0.05) 0%,transparent 70%);
+  pointer-events:none;z-index:0}
+.app{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:1.5rem 1rem 0}
+
+.header{display:flex;flex-direction:column;align-items:center;margin-bottom:1.5rem;animation:fadeDown .65s ease both}
+.marca{font-family:'Playfair Display',serif;font-size:12px;font-weight:700;letter-spacing:3.5px;text-transform:uppercase;color:var(--oro);margin-bottom:8px;opacity:.85}
+.logo-img{height:72px;width:auto;object-fit:contain;filter:drop-shadow(0 0 18px rgba(212,168,67,.25));margin-bottom:10px}
+.wa-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;background:rgba(37,211,102,.10);border:1px solid rgba(37,211,102,.28);padding:4px 14px;border-radius:30px}
+.wa-pill a{color:#25D366;font-weight:700;text-decoration:none}
+.wa-pill a .wa-label{color:#fff;font-weight:500}
+
+.hero{text-align:center;margin-bottom:1.5rem;animation:fadeDown .65s ease .08s both}
+.hero-eyebrow{font-size:9px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--rojo);margin-bottom:8px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,5vw,2.4rem);font-weight:900;line-height:1.1;margin-bottom:6px}
+.hero h1 em{font-style:italic;color:var(--oro)}
+.hero-sub{font-family:'Playfair Display',serif;font-style:italic;font-size:.9rem;color:var(--azul-pale);line-height:1.5}
+
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:1.4rem;animation:fadeUp .7s ease .12s both}
+.metric{background:rgba(10,22,40,0.7);border:1px solid rgba(176,196,222,0.1);border-radius:10px;padding:10px 6px;text-align:center}
+.metric .num{font-size:20px;font-weight:600;color:var(--oro)}
+.metric .lbl{font-size:9px;color:var(--muted);margin-top:2px;line-height:1.3}
+
+.narrativa{background:rgba(15,82,186,0.08);border:1px solid rgba(15,82,186,0.2);border-radius:14px;padding:16px 18px;margin-bottom:1.5rem;animation:fadeUp .7s ease .18s both}
+.narrativa p{font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:var(--azul-pale);line-height:1.7;text-align:center}
+
+.tabs-wrap{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1rem;animation:fadeIn .8s ease .15s both}
+.tab-btn{font-size:11px;font-weight:500;padding:5px 11px;border-radius:20px;border:1px solid rgba(176,196,222,0.18);background:rgba(10,22,40,0.5);color:var(--muted);cursor:pointer;transition:all .15s;white-space:nowrap}
+.tab-btn.active{color:var(--blanco);border-color:rgba(212,168,67,0.5);background:rgba(212,168,67,0.12)}
+.tab-btn:hover:not(.active){border-color:rgba(176,196,222,0.35);color:var(--azul-pale)}
+
+.panel{display:none}
+.panel.visible{display:block;animation:fadeUp .4s ease both}
+
+.aud-header{border-radius:14px;padding:14px 16px;margin-bottom:1rem;border:1px solid}
+.aud-eyebrow{font-size:9px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:5px}
+.aud-title{font-size:14px;font-weight:600;color:#1a1a2e;margin-bottom:6px;line-height:1.35}
+.aud-herida{font-size:12px;line-height:1.6;margin-bottom:8px;color:#2d2d3a}
+
+.hitos{display:flex;flex-direction:column;gap:8px;margin-bottom:1rem}
+.hito{background:var(--card-bg);border:1px solid rgba(176,196,222,0.1);border-radius:12px;overflow:hidden;backdrop-filter:blur(8px)}
+.hito-head{display:flex;align-items:flex-start;gap:10px;padding:11px 14px 8px}
+.hito-badge{width:28px;height:28px;min-width:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;margin-top:1px;flex-shrink:0}
+.hito-meta .hito-titulo{font-size:12.5px;font-weight:500;color:var(--blanco);line-height:1.35;margin-bottom:2px}
+.hito-meta .hito-anio{font-size:10px;color:var(--muted)}
+.hito-body{padding:0 14px 12px 52px}
+.hito-relato{font-size:11.5px;color:var(--muted);line-height:1.6;margin-bottom:8px}
+.hito-guion{font-size:12px;font-weight:500;line-height:1.6;padding:9px 12px;border-left:2.5px solid;border-radius:0 7px 7px 0;margin-bottom:8px}
+.hito-preg{font-size:11px;padding:7px 10px;border-radius:8px;border:1px solid;line-height:1.5}
+.hito-preg strong{font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:3px}
+.hito-preg span{font-weight:400}
+
+.instruccion{border-radius:10px;padding:12px 14px;border:1px solid}
+.inst-label{font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px}
+.inst-body{font-size:12px;line-height:1.6}
+
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="marca">El ArtEZano De La Política</div>
+    <img src="https://i.imgur.com/twSFmew.png" alt="ALPHAS Consulting" class="logo-img">
+    <div class="wa-pill">
+      📱 <a href="https://wa.me/573193864348">
+        <span class="wa-label">WhatsApp</span> 3193864348
+      </a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-eyebrow">Insumo 2 de 3 · Historia de vida · Por qué voto por Iván</div>
+    <h1>Iván Cepeda Castro<br><em>30 años de coherencia</em></h1>
+    <p class="hero-sub">«Su historia no es de promesas: es de cicatrices que se convirtieron en puentes.»</p>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="num">15</div><div class="lbl">hitos de vida probados</div></div>
+    <div class="metric"><div class="num">30</div><div class="lbl">años de trayectoria</div></div>
+    <div class="metric"><div class="num">2,8M</div><div class="lbl">votos en la consulta</div></div>
+    <div class="metric"><div class="num">16</div><div class="lbl">años buscando justicia</div></div>
+  </div>
+
+  <div class="narrativa">
+    <p>«Iván Cepeda no es un político que habla de víctimas. Es un hijo que perdió a su padre por defender ideas, se exilió por buscar verdad, fundó movimientos para que otros no estuvieran solos, negoció la paz que no pudo tener su familia, y enfrentó al cáncer mientras enfrentaba a los poderosos. Voy a votar por él porque su historia es verificable — y porque eso es exactamente lo que Colombia necesita.»</p>
+  </div>
+
+  <div class="tabs-wrap" id="tabs"></div>
+  <div id="panels"></div>
+  <div style="height:48px"></div>
+</div>
+
+<div style="position:fixed;bottom:0;left:0;right:0;text-align:center;padding:8px 24px;background:rgba(6,13,31,0.96);border-top:1px solid rgba(212,168,67,0.15);backdrop-filter:blur(10px);z-index:49;">
+  <p style="font-size:10px;color:rgba(176,196,222,0.45);letter-spacing:0.3px;line-height:1.5;">
+    © 2026 Esteban Zambrano · Licenciada bajo <strong style="color:rgba(176,196,222,0.65)">CC BY-ND 4.0</strong> · No se permite modificar ni eliminar este aviso ni el logotipo original.
+  </p>
+</div>
+
+<script>
+const AUD = [
+  {id:"victimas",label:"🕊️ Si eres víctima",
+   dark:"#993C1D",txt900:"#4A1B0C",txt800:"#712B13",bg:"#FAECE7",border:"#F0997B",guionBorder:"#D85A30",
+   titulo:"Personas víctimas del conflicto o la violencia estatal",
+   herida:"Perdieron a alguien o algo por la violencia y sienten que el Estado los abandonó. Desconfían de la política porque la política fue cómplice de su dolor.",
+   hitos:[
+    {num:4,anio:"1994",titulo:"Asesinato de su padre por agentes estatales",
+     relato:"Manuel Cepeda Vargas, senador, fue asesinado por el Estado. Iván tenía 31 años. No fue una noticia lejana: fue su propio padre, en su propio país.",
+     guion:"Iván no habla de víctimas desde afuera. Él es víctima. A su papá lo mató el Estado mientras hacía política. Eso no lo olvidó — lo convirtió en su razón de ser.",
+     pregunta:"¿Qué haría usted si al que perdió pudiera convertirlo en una razón para que esto no le pase a nadie más?"},
+    {num:7,anio:"2003",titulo:"Fundó el Movice — voz colectiva de miles de familias",
+     relato:"Creó el Movimiento Nacional de Víctimas de Crímenes de Estado. Pasó de ser víctima individual a portavoz colectivo de miles.",
+     guion:"Cuando fundó el Movice no buscaba venganza. Buscaba que ninguna familia más quedara sola con su dolor. Construyó casa para los que no tenían dónde contar lo que vivieron.",
+     pregunta:"¿Usted ha sentido que alguien en este país realmente escuchó lo que les pasó?"},
+    {num:9,anio:"2010",titulo:"Hizo declarar al Estado responsable del asesinato de su padre",
+     relato:"La Corte Interamericana declaró al Estado colombiano responsable. Iván lideró la estrategia jurídica durante 16 años.",
+     guion:"Esperó 16 años para que la justicia dijera lo que todos sabían. No claudicó. La impunidad tiene plazo cuando alguien no para.",
+     pregunta:"¿Usted cree que en este país la verdad puede ganarle a la impunidad?"},
+   ]},
+
+  {id:"jovenes",label:"🎓 Si eres joven",
+   dark:"#534AB7",txt900:"#26215C",txt800:"#3C3489",bg:"#EEEDFE",border:"#AFA9EC",guionBorder:"#7F77DD",
+   titulo:"Jóvenes entre 18 y 30 años — primera o segunda vez votando",
+   herida:"Sienten que la política no los representa. Nacieron en un país que siempre prometió y nunca cumplió. Están hartos pero también buscando algo en qué creer.",
+   hitos:[
+    {num:2,anio:"1970s",titulo:"Se vinculó a la política a los 13 años por decisión propia",
+     relato:"No heredó la militancia de nombre: se vinculó activamente desde adolescente, construyendo compromiso propio, no prestado.",
+     guion:"A los 13 años ya tenía claro que algo en este país no estaba bien. No esperó a que le dijeran qué pensar — tomó su propia decisión. Esa rebeldía se convirtió en su brújula.",
+     pregunta:"¿Tú a qué edad sentiste por primera vez que algo en este país no estaba bien?"},
+    {num:3,anio:"1981–1987",titulo:"Estudió afuera y volvió cuestionando sus propias certezas",
+     relato:"Fue a Bulgaria a estudiar filosofía. Regresó crítico del modelo que fue a aprender. Un líder que se cuestiona sus propias ideas.",
+     guion:"Fue a estudiar el socialismo real, lo vio de cerca y volvió con preguntas. No copió ningún modelo — construyó el propio. Eso es lo que diferencia a un líder de un seguidor.",
+     pregunta:"¿Tú qué harías diferente si pudieras cambiar algo de cómo se hace política en Colombia?"},
+    {num:15,anio:"2025–2026",titulo:"Ganó la consulta con 2,8 millones de votos — no improvisa",
+     relato:"No es un candidato de última hora. Es el resultado de 30 años de coherencia entre lo que vivió, lo que dijo y lo que hizo.",
+     guion:"2,8 millones de votos en la consulta. Lo importante es que esos votos tienen historia detrás. No los compró ni los prestó. Los construyó.",
+     pregunta:"¿Qué necesitarías ver en un candidato para creer que esta vez es diferente?"},
+   ]},
+
+  {id:"rurales",label:"🌾 Si eres del campo",
+   dark:"#3B6D11",txt900:"#173404",txt800:"#27500A",bg:"#EAF3DE",border:"#97C459",guionBorder:"#639922",
+   titulo:"Campesinos, pequeños agricultores y comunidades rurales",
+   herida:"Han sido los más golpeados por el conflicto y los más ignorados por la política. No confían en los que llegan de Bogotá con promesas. Confían en quien conoce el dolor de la tierra.",
+   hitos:[
+    {num:1,anio:"1965–1970",titulo:"Vivió el exilio desde los 3 años — sabe lo que es ser desplazado",
+     relato:"A los 3 años su familia fue forzada al exilio por represión política. Vivió en Praga y La Habana antes de volver a Colombia.",
+     guion:"Él sabe lo que es salir corriendo de su tierra sin poder elegirlo. No lo leyó en un libro — lo vivió siendo un niño. Por eso cuando habla de desplazados, habla desde adentro.",
+     pregunta:"¿En su vereda cuántas familias tuvieron que irse por la violencia y nunca pudieron volver?"},
+    {num:7,anio:"2003",titulo:"Fundó el Movice — para que las comunidades no quedaran solas",
+     relato:"Creó el Movimiento Nacional de Víctimas de Crímenes de Estado dándole voz organizada a miles de familias silenciadas.",
+     guion:"Cuando nadie quería escuchar a las familias del campo que habían perdido todo, él fundó un movimiento para que tuvieran donde contar su historia y exigir verdad.",
+     pregunta:"¿Quién ha venido aquí a escucharlos de verdad — no a pedirles el voto?"},
+    {num:11,anio:"2012–2016",titulo:"Fue arquitecto del proceso de paz que terminó 50 años de guerra",
+     relato:"No solo hablaba de paz: fue facilitador de la conversación que puso fin a décadas de conflicto que destruyó el campo colombiano.",
+     guion:"La paz de 2016 no cayó del cielo. Hubo personas que durante años construyeron el camino. Él fue una de ellas. No por cargo — por convicción.",
+     pregunta:"¿Qué cambió en esta zona con el proceso de paz y qué sigue igual?"},
+   ]},
+
+  {id:"mujeres",label:"👩 Si eres mujer",
+   dark:"#993556",txt900:"#4B1528",txt800:"#72243E",bg:"#FBEAF0",border:"#ED93B1",guionBorder:"#D4537E",
+   titulo:"Mujeres — especialmente jefas de hogar y lideresas comunitarias",
+   herida:"Cargan con el peso de la familia y la comunidad mientras la política las ignora. Buscan coherencia y cuidado — no discursos.",
+   hitos:[
+    {num:5,anio:"1994–1995",titulo:"Convirtió el duelo por su padre en una institución de verdad",
+     relato:"Meses después del asesinato de su padre creó la Fundación Manuel Cepeda Vargas para investigar, honrar y exigir justicia.",
+     guion:"Cuando perdió a su padre lo más fácil era quedarse en el dolor. Pero convirtió ese dolor en una fundación. En trabajo. En presencia. Eso es lo que hacen los que tienen vocación de cuidar.",
+     pregunta:"¿Usted qué ha construido cuando más difícil ha sido?"},
+    {num:6,anio:"2000",titulo:"Se fue al exilio a estudiar — convirtió el miedo en formación",
+     relato:"Cuando lo amenazaron no claudicó. Se fue a Lyon a especializarse en Derecho Internacional Humanitario.",
+     guion:"Lo amenazaron. Pudo callar. En cambio, se fue a estudiar derecho internacional para volver con más herramientas. No huyó del problema — se preparó para enfrentarlo mejor.",
+     pregunta:"¿Usted qué ha hecho para prepararse cuando las cosas se pusieron difíciles?"},
+    {num:14,anio:"2018",titulo:"Sobrevivió al cáncer de colon y volvió a trabajar",
+     relato:"Diagnóstico, cirugía y recuperación en plena campaña. Su cuerpo también fue probado. Volvió.",
+     guion:"En 2018 le diagnosticaron cáncer de colon mientras estaba en campaña. Se operó. Se recuperó. Y siguió trabajando. No para que lo admiraran — porque no sabía hacer otra cosa.",
+     pregunta:"¿Usted ha conocido a alguien que no pare aunque el cuerpo le diga que pare?"},
+   ]},
+
+  {id:"lideres",label:"✊ Si líderas",
+   dark:"#0F6E56",txt900:"#04342C",txt800:"#085041",bg:"#E1F5EE",border:"#5DCAA5",guionBorder:"#1D9E75",
+   titulo:"Líderes y lideresas comunitarios — personas que ya organizan a otros",
+   herida:"Llevan años trabajando sin reconocimiento. Han visto cómo los políticos llegan, prometen y se van. Buscan a alguien que entienda lo que es construir desde abajo.",
+   hitos:[
+    {num:7,anio:"2003",titulo:"Construyó un movimiento nacional desde las bases",
+     relato:"El Movice fue construido tejiendo redes de familias en todo el territorio nacional. Organización desde abajo.",
+     guion:"El Movice no fue una ONG de escritorio. Fue puerta por puerta, comunidad por comunidad, construyendo red donde antes había silencio y miedo.",
+     pregunta:"¿Cuánto tiempo le tomó a usted construir la confianza que tiene hoy en su comunidad?"},
+    {num:13,anio:"2014",titulo:"Documentó y expuso con pruebas — sin atacar, investigando",
+     relato:"Más de 30 debates de control político. El de 2014 sobre nexos con paramilitares fue el más sonado. No atacó: investigó, documentó y expuso.",
+     guion:"No llegó al Congreso a gritar. Llegó con carpetas. Con pruebas. Con metodología. Eso es lo que separa a un líder que construye de uno que solo protesta.",
+     pregunta:"¿Usted qué hace cuando tiene que enfrentar algo injusto — ataca o documenta?"},
+    {num:10,anio:"2010",titulo:"35.000 votos en Bogotá — cuarta votación más alta",
+     relato:"Primera elección a la Cámara con 35.000 votos en Bogotá. Demostró que el mensaje resonaba más allá de círculos ideológicos.",
+     guion:"35.000 personas en Bogotá votaron por él la primera vez. No fue por plata ni por maquinaria — fue porque había construido credibilidad durante años.",
+     pregunta:"¿Usted cuánto tiempo cree que tarda en construir una base de confianza que se traduzca en respaldo real?"},
+   ]},
+
+  {id:"escepticos",label:"🤨 Si desconfías",
+   dark:"#5F5E5A",txt900:"#2C2C2A",txt800:"#444441",bg:"#F1EFE8",border:"#B4B2A9",guionBorder:"#888780",
+   titulo:"Personas escépticas — 'todos son iguales'",
+   herida:"Han sido defraudadas tantas veces que construyeron una coraza. El escepticismo no es falta de inteligencia — es inteligencia que aprendió a protegerse.",
+   hitos:[
+    {num:9,anio:"2010",titulo:"16 años buscando justicia para su padre — y lo logró",
+     relato:"La Corte Interamericana declaró al Estado colombiano responsable del asesinato de Manuel Cepeda. 16 años de estrategia jurídica sin rendirse.",
+     guion:"16 años. Sin rendirse. Corte Interamericana. Estado colombiano declarado responsable. Eso no es discurso — eso es expediente. ¿Cuántos políticos tienen ese tipo de resultado verificable?",
+     pregunta:"Si tuvieras que pedirle una sola prueba de coherencia a un candidato, ¿qué le pedirías?"},
+    {num:13,anio:"2014",titulo:"Más de 30 debates de control político con pruebas documentadas",
+     relato:"No atacó desde el micrófono. Investigó, documentó y expuso ante el Congreso. El debate de 2014 sobre parapolítica fue el más sonado.",
+     guion:"Treinta debates de control político. Con carpetas. Con pruebas. Eso no es populismo — es trabajo parlamentario verificable. Puede buscarlo en el registro del Congreso.",
+     pregunta:"¿Usted sabe cuántos debates de control político ha hecho su actual representante?"},
+    {num:14,anio:"2018",titulo:"Le diagnosticaron cáncer en campaña — y no paró",
+     relato:"Diagnóstico de cáncer de colon, cirugía y recuperación durante su período en el Senado. Volvió a trabajar.",
+     guion:"En 2018 le diagnosticaron cáncer. Se operó. Se recuperó. Siguió en el Senado. Sin drama mediático. Sin victimizarse. Siguió trabajando. Eso es carácter, no discurso.",
+     pregunta:"¿Qué tiene que pasar para que usted cambie de opinión sobre un candidato?"},
+   ]},
+
+  {id:"clasemedia",label:"💼 Clase media",
+   dark:"#185FA5",txt900:"#042C53",txt800:"#0C447C",bg:"#E6F1FB",border:"#85B7EB",guionBorder:"#378ADD",
+   titulo:"Clase media urbana — profesionales, empleados, pequeños empresarios",
+   herida:"Pagan impuestos y sienten que el Estado no les devuelve nada. Desconfían de la izquierda. Valoran la institucionalidad y la gestión concreta.",
+   hitos:[
+    {num:3,anio:"1981–1987",titulo:"Regresó crítico del modelo soviético — izquierda democrática",
+     relato:"Estudió en Bulgaria pero volvió cuestionando el modelo. Transformó su ideología hacia una izquierda democrática y pluralista.",
+     guion:"No es un ideólogo de manual. Fue a estudiar el socialismo real, lo vio de cerca y volvió con preguntas. Construyó su posición política cuestionando, no copiando.",
+     pregunta:"¿Usted qué diferencia ve entre alguien que heredó sus ideas y alguien que las construyó cuestionándose?"},
+    {num:11,anio:"2012–2016",titulo:"Facilitó la paz — de la protesta a la construcción",
+     relato:"No solo protestaba: fue arquitecto de la conversación que terminó 50 años de guerra.",
+     guion:"Pasó de denunciar el conflicto a sentarse a negociar su fin. Eso requiere más madurez política que cualquier discurso. Demostró que puede hacer las dos cosas: criticar y construir.",
+     pregunta:"¿Usted prefiere a alguien que sepa señalar problemas, a alguien que sepa resolverlos, o a alguien que pueda hacer las dos?"},
+    {num:12,anio:"2014–2022",titulo:"Tres períodos en el Senado — permanencia por votación, no por cuota",
+     relato:"Elegido en 2014, reelecto en 2018 y 2022. Su permanencia fue por votación sostenida, no por maquinaria.",
+     guion:"Tres períodos consecutivos en el Senado. No por cuota partidista — por votos. En cada elección tuvo que volver a convencer. Eso exige rendición de cuentas constante.",
+     pregunta:"¿Usted ha revisado alguna vez cómo votó su senador en los temas que le importan?"},
+   ]},
+
+  {id:"adultos",label:"👴 Adultos mayores",
+   dark:"#854F0B",txt900:"#412402",txt800:"#633806",bg:"#FAEEDA",border:"#EF9F27",guionBorder:"#BA7517",
+   titulo:"Adultos mayores — personas de 55 años en adelante",
+   herida:"Han vivido décadas de promesas rotas. Valoran la lealtad, la constancia y el respeto por la memoria. No toleran la improvisación.",
+   hitos:[
+    {num:4,anio:"1994",titulo:"Perdió a su padre — y no lo usó para hacer campaña",
+     relato:"El asesinato de Manuel Cepeda fue real y documentado. Iván lo convirtió en trabajo, no en victimismo de micrófono.",
+     guion:"En 1994 le mataron al papá. Tenía 31 años. Pudo haber hecho de eso su campaña para siempre. En cambio, lo convirtió en fundación, en movimiento, en justicia internacional. No lloró en cámara — trabajó.",
+     pregunta:"¿Usted ha conocido a alguien que convierta su peor momento en su mayor trabajo?"},
+    {num:12,anio:"2010–2022",titulo:"Doce años en el Congreso — tres períodos consecutivos",
+     relato:"Elegido a la Cámara en 2010, al Senado en 2014, reelecto en 2018 y 2022. Doce años de trayectoria parlamentaria sostenida.",
+     guion:"Doce años en el Congreso. No llegó y se fue — se quedó. Cada período tuvo que volver a convencer a los mismos votantes. Eso obliga a la coherencia.",
+     pregunta:"¿En cuántos años de vida política usted ha visto a alguien que diga lo mismo hoy que lo que dijo hace doce años?"},
+    {num:15,anio:"2025–2026",titulo:"Candidato a los 63 años — con 30 años de trayectoria probada",
+     relato:"Ganó la consulta del Pacto Histórico con 2,8 millones de votos. No improvisa: es el resultado de tres décadas de coherencia.",
+     guion:"63 años. 30 de trayectoria. 2,8 millones de votos en la consulta. No llegó a la política ayer — lleva más tiempo en esto que muchos candidatos de hoy tienen de vida.",
+     pregunta:"¿Usted qué diferencia ve entre alguien que tiene experiencia de treinta años y alguien que tiene un año repetido treinta veces?"},
+   ]},
+
+  {id:"indecisos",label:"🤔 Si aún dudas",
+   dark:"#A32D2D",txt900:"#501313",txt800:"#791F1F",bg:"#FCEBEB",border:"#F09595",guionBorder:"#E24B4A",
+   titulo:"Personas indecisas — que quieren votar bien pero no saben por quién",
+   herida:"No están contra la política — están perdidas en ella. Tienen buenas intenciones pero no tienen criterio claro. Son las más receptivas.",
+   hitos:[
+    {num:4,anio:"1994",titulo:"Su historia personal es verificable — no es marketing",
+     relato:"El asesinato de su padre está documentado en sentencia internacional. Su trayectoria tiene fechas, nombres y expedientes.",
+     guion:"No tienes que creerle a él. Tienes que revisar: sentencia de la Corte Interamericana, debates del Congreso, fundaciones que creó. Todo tiene fecha y prueba.",
+     pregunta:"Si tuvieras que evaluar a un candidato esta semana, ¿por dónde empezarías a buscar información?"},
+    {num:11,anio:"2012–2016",titulo:"Facilitó la paz — pasó de la crítica a la construcción",
+     relato:"No solo protestaba: fue parte activa del proceso que terminó 50 años de guerra.",
+     guion:"Una cosa es criticar. Otra es sentarse a construir. Él hizo las dos. Eso no es fácil de encontrar en alguien — la mayoría hace solo una de las dos.",
+     pregunta:"¿Tú prefieres a alguien que sepa señalar problemas, a alguien que sepa resolverlos, o a alguien que pueda hacer las dos cosas?"},
+    {num:15,anio:"2025–2026",titulo:"2,8 millones de votos en la consulta — respaldo medible",
+     relato:"Ganó la consulta del Pacto Histórico con 2,8 millones de votos. No es una encuesta — es un resultado electoral real.",
+     guion:"2,8 millones de personas ya tomaron esa decisión en la consulta. No porque les cayera bien — porque revisaron y decidieron que era el más preparado.",
+     pregunta:"¿Qué te faltaría saber para poder tomar tu propia decisión con confianza?"},
+   ]},
+];
+
+const tabs = document.getElementById('tabs');
+const panels = document.getElementById('panels');
+
+AUD.forEach((a,i)=>{
+  const btn = document.createElement('button');
+  btn.className='tab-btn'+(i===0?' active':'');
+  btn.textContent=a.label;
+  btn.onclick=()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('visible'));
+    btn.classList.add('active');
+    document.getElementById('p-'+a.id).classList.add('visible');
+    document.getElementById('p-'+a.id).scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  tabs.appendChild(btn);
+
+  const panel = document.createElement('div');
+  panel.className='panel'+(i===0?' visible':'');
+  panel.id='p-'+a.id;
+
+  const hitosHTML = a.hitos.map(h=>`
+    <div class="hito">
+      <div class="hito-head">
+        <div class="hito-badge" style="background:${a.dark};color:#fff">${h.num}</div>
+        <div class="hito-meta">
+          <div class="hito-titulo">${h.titulo}</div>
+          <div class="hito-anio">${h.anio}</div>
+        </div>
+      </div>
+      <div class="hito-body">
+        <div class="hito-relato">${h.relato}</div>
+        <div class="hito-guion" style="background:${a.bg};border-color:${a.guionBorder};color:${a.txt900}">«${h.guion}»</div>
+        <div class="hito-preg" style="background:${a.bg};border-color:${a.border}">
+          <strong style="color:${a.dark}">Una pregunta para reflexionar</strong>
+          <span style="color:${a.txt800}">${h.pregunta}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  panel.innerHTML=`
+    <div class="aud-header" style="background:${a.bg};border-color:${a.border}">
+      <div class="aud-eyebrow" style="color:${a.dark}">Por qué me importa</div>
+      <div class="aud-title">${a.titulo}</div>
+      <div class="aud-herida">${a.herida}</div>
+    </div>
+    <div class="hitos">${hitosHTML}</div>
+    <div class="instruccion" style="background:${a.bg};border-color:${a.border}">
+      <div class="inst-label" style="color:${a.dark}">¿Por qué comparto esto?</div>
+      <div class="inst-body" style="color:${a.txt800}">Cada hito que ves aquí tiene fecha, lugar y consecuencias verificables. No te pido que me creas a mí — te pido que lo busques. La Corte Interamericana, el Congreso, el DANE, la prensa. Todo está disponible. Y si lo encuentras tan contundente como yo, compártelo con alguien que lo necesite escuchar.</div>
+    </div>
+  `;
+  panels.appendChild(panel);
+});
+</script>
+</body>
+</html>
